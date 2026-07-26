@@ -1,0 +1,10 @@
+{
+  "name": "@tenon/web-demo",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "echo 'web-demo: not yet implemented'",
+    "typecheck": "echo 'web-demo: not yet implemented'"
+  }
+}

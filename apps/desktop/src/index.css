@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* Dark theme for ReactFlow controls */
+.react-flow__controls button {
+  background: #1e1e1e !important;
+  border-color: #444 !important;
+  fill: #ccc !important;
+}
+
+.react-flow__controls button:hover {
+  background: #333 !important;
+}
+
+.react-flow__controls button svg {
+  fill: #ccc !important;
+}
+
+/* Remove default rectangular selection indicator — shapes handle their own */
+.react-flow__node.selected {
+  box-shadow: none !important;
+}
+
+/* Bigger resize handle hit areas */
+.react-flow__resize-control.handle {
+  width: 14px !important;
+  height: 14px !important;
+  border-radius: 3px !important;
+  border: 2px solid #fff !important;
+}
+
+.react-flow__resize-control.line.left,
+.react-flow__resize-control.line.right {
+  width: 8px !important;
+}
+
+.react-flow__resize-control.line.top,
+.react-flow__resize-control.line.bottom {
+  height: 8px !important;
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@tenon/cli",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "tenon": "./src/main.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@tenon/adapters": "workspace:*",
+    "@tenon/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.0"
+  }
+}

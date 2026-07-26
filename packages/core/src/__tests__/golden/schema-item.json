@@ -1,0 +1,39 @@
+{
+  "id": "item",
+  "label": "Item",
+  "pluralLabel": "Items",
+  "color": "#27ae60",
+  "icon": "package",
+  "exportable": true,
+  "fields": [
+    {
+      "id": "name",
+      "type": "string",
+      "label": "Name",
+      "required": true
+    },
+    {
+      "id": "effect",
+      "type": "string",
+      "label": "Effect"
+    },
+    {
+      "id": "cost",
+      "type": "number",
+      "label": "Cost",
+      "integer": true,
+      "min": 0
+    },
+    {
+      "id": "rarity",
+      "type": "enum",
+      "label": "Rarity",
+      "options": [
+        "common",
+        "uncommon",
+        "rare",
+        "legendary"
+      ]
+    }
+  ]
+}

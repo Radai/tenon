@@ -1,0 +1,20 @@
+{
+  "$source": "01JXKA3B2C4D5E6F7G8H9J0K1",
+  "$edges": [
+    {
+      "target": "01JXKA3B2C4D5E6F7G8H9J0K3",
+      "type": "drops",
+      "properties": {
+        "chance": 0.15,
+        "maxQuantity": 3,
+        "minQuantity": 1
+      }
+    },
+    {
+      "target": "01JXKA3B2C4D5E6F7G8H9J0K4",
+      "type": "spawnsIn",
+      "label": "Spawns In",
+      "color": "#ef4444"
+    }
+  ]
+}

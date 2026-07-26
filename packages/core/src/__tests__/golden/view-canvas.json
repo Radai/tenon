@@ -1,0 +1,25 @@
+{
+  "$id": "01JXKA3B2C4D5E6F7G8H9J0K5",
+  "name": "Main Canvas",
+  "viewType": "canvas",
+  "schemaId": null,
+  "spaceId": null,
+  "positions": {
+    "01JXKA3B2C4D5E6F7G8H9J0K1": {
+      "x": 100,
+      "y": 200
+    },
+    "01JXKA3B2C4D5E6F7G8H9J0K3": {
+      "x": 400,
+      "y": 150
+    }
+  },
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "filters": [],
+  "groupBy": null,
+  "sortBy": null
+}

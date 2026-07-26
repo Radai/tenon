@@ -1,0 +1,15 @@
+{
+  "$id": "01JXKA3B2C4D5E6F7G8H9J0K1",
+  "$type": "enemy",
+  "$createdAt": "2026-07-07T12:00:00.000Z",
+  "$updatedAt": "2026-07-07T12:00:00.000Z",
+  "name": "Dark Knight",
+  "hp": 500,
+  "description": "A fearsome warrior clad in **black armor**.",
+  "difficulty": "hard",
+  "zone": "01JXKA3B2C4D5E6F7G8H9J0K4",
+  "tags": [
+    "combat",
+    "boss"
+  ]
+}

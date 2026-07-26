@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="32" viewBox="0 0 200 32" fill="currentColor" aria-label="TOPTUS" role="img">
+  <path d="M1 3h28v5H18v21h-6V8H1V3Z"/>
+  <path fill-rule="evenodd" d="M36 3h18l5 5v16l-5 5H36l-5-5V8l5-5Zm2.5 5L37 9.5v13l1.5 1.5h13l1.5-1.5v-13L51.5 8h-13Z"/>
+  <path fill-rule="evenodd" d="M64 3h19l5 5v9l-5 5H70v7h-6V3Zm6 5v9h10.5L82 15.5v-6L80.5 8H70Z"/>
+  <path d="M91 3h28v5h-11v21h-6V8H91V3Z"/>
+  <path d="M123 3h6v19.5l1.5 1.5h11l1.5-1.5V3h6v21l-5 5h-16l-5-5V3Z"/>
+  <path d="M157 3h20l5 5v4h-6V9.5L174.5 8H163l-1.5 1.5v4l1.5 1.5h14l5 5v4l-5 5h-20l-5-5v-4h6v2.5l1.5 1.5h11.5l1.5-1.5v-4l-1.5-1.5h-14l-5-5V8l5-5Z"/>
+</svg>
