@@ -1,8 +1,8 @@
 import { useState } from "react";
 import type { SchemaDefinition } from "@tenon/core";
 import { PAGE_SCHEMA_ID } from "@tenon/core";
-import { CloseIcon, PlusIcon, SettingsIcon, AllRecordsIcon, PageIcon, ChevronRightIcon } from "@tenon/ui";
-import { useProject } from "../context/ProjectContext";
+import { CloseIcon, PlusIcon, SettingsIcon, AllRecordsIcon, PageIcon, ChevronRightIcon } from "./Icons";
+import { useProject } from "./ProjectContext";
 import { SettingsDialog } from "./SettingsDialog";
 
 const DEFAULT_COLORS = [
@@ -138,6 +138,7 @@ export function Sidebar() {
             >
               <SettingsIcon size={14} />
             </button>
+            {closeProject && (
             <button
               onClick={closeProject}
               className="text-neutral-500 hover:text-neutral-300"
@@ -145,6 +146,7 @@ export function Sidebar() {
             >
               <CloseIcon size={14} />
             </button>
+            )}
           </div>
         </div>
       </div>

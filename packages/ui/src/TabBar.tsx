@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { SchemaDefinition, FieldDefinition, ViewFile } from "@tenon/core";
-import { ViewTypeIcon, CloseIcon, PlusIcon, PageIcon } from "@tenon/ui";
-import { useProject, type TabItem } from "../context/ProjectContext";
+import { ViewTypeIcon, CloseIcon, PlusIcon, PageIcon } from "./Icons";
+import { useProject, type TabItem } from "./ProjectContext";
 
 type NewViewStep =
   | null

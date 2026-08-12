@@ -13,33 +13,23 @@ import {
   CreateNodeCommand, DeleteNodeCommand, MoveNodeCommand, CreateEdgeCommand, DeleteEdgeCommand,
   UpdateRecordCommand,
 } from "@tenon/core";
-import {
-  CanvasView,
-  RecordInspector,
-  OpenUrlContext,
-  AssetUrlContext,
-  type CanvasRecord,
-  type CanvasEdge,
-  type SpaceChildSummary,
-  ChevronRightIcon,
-  type DragState,
-  useToast,
-} from "@tenon/ui";
-import { openUrl as tauriOpenUrl } from "@tauri-apps/plugin-opener";
-import { open as tauriOpen } from "@tauri-apps/plugin-dialog";
-import { invoke } from "@tauri-apps/api/core";
-import { getCurrentWebview } from "@tauri-apps/api/webview";
+import { CanvasView, type CanvasRecord, type CanvasEdge, type DragState } from "./CanvasView";
+import { RecordInspector } from "./RecordInspector";
+import { OpenUrlContext, AssetUrlContext, type SpaceChildSummary } from "./RecordNode";
+import { ChevronRightIcon } from "./Icons";
+import { useToast } from "./Toast";
+import { usePlatform } from "./PlatformContext";
 import type { Viewport } from "@xyflow/react";
-import { useProject } from "../context/ProjectContext";
+import { useProject } from "./ProjectContext";
 import { SketchToolbar, SKETCH_PRESETS, type SketchShape } from "./SketchToolbar";
-import { fetchLinkMeta } from "../utils/fetchLinkMeta";
-import { looksLikeImageUrl, downloadImage } from "../utils/downloadImage";
+import { fetchLinkMeta } from "./fetchLinkMeta";
+import { looksLikeImageUrl, downloadImage } from "./downloadImage";
 import { NodeContextMenu } from "./NodeContextMenu";
 import { EdgeContextMenu } from "./EdgeContextMenu";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { EdgeInspector } from "./EdgeInspector";
 import { SelectionToolbar } from "./SelectionToolbar";
-import { useCanvasKeyboard } from "../hooks/useCanvasKeyboard";
+import { useCanvasKeyboard } from "./useCanvasKeyboard";
 import { SearchOverlay } from "./SearchOverlay";
 import { FilterBar } from "./FilterBar";
 
@@ -76,6 +66,7 @@ interface CanvasContainerProps {
 export function CanvasContainer({ view: initialView }: CanvasContainerProps) {
   const { state, settings, executor, undoRedoTrigger, reloadProject, openPageTab, closeTab } = useProject();
   const { addToast } = useToast();
+  const platform = usePlatform();
   const [view, setView] = useState<ViewFile>(initialView);
   const [records, setRecords] = useState<CanvasRecord[]>([]);
   const [edges, setEdges] = useState<CanvasEdge[]>([]);
@@ -1091,26 +1082,23 @@ export function CanvasContainer({ view: initialView }: CanvasContainerProps) {
   );
 
   useEffect(() => {
+    if (!platform.onFileDrop) return;
     const imageExts = new Set(["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp"]);
-    const unlisten = getCurrentWebview().onDragDropEvent(async (event) => {
-      if (event.payload.type !== "drop") return;
-      const imagePaths = event.payload.paths.filter((p) => {
-        const ext = p.split(".").pop()?.toLowerCase() ?? "";
+    const unlisten = platform.onFileDrop(async (files) => {
+      const imageFiles = files.filter((f) => {
+        const ext = f.name.split(".").pop()?.toLowerCase() ?? "";
         return imageExts.has(ext);
       });
-      if (imagePaths.length === 0) return;
+      if (imageFiles.length === 0) return;
       const center = getViewportCenter();
       let offset = 0;
-      for (const filePath of imagePaths) {
-        const rawArr = await invoke<number[]>("read_binary_file", { path: filePath });
-        const rawData = new Uint8Array(rawArr);
-        const filename = filePath.split("/").pop() ?? "image.png";
-        await importImageAtPosition(rawData, filename, { x: center.x + offset, y: center.y });
+      for (const file of imageFiles) {
+        await importImageAtPosition(file.data, file.name, { x: center.x + offset, y: center.y });
         offset += 260;
       }
     });
-    return () => { unlisten.then((fn) => fn()); };
-  }, [importImageAtPosition, getViewportCenter]);
+    return unlisten;
+  }, [platform, importImageAtPosition, getViewportCenter]);
 
   useEffect(() => {
     function handlePaste(e: ClipboardEvent) {
@@ -1153,7 +1141,7 @@ export function CanvasContainer({ view: initialView }: CanvasContainerProps) {
         e.preventDefault();
         const center = getViewportCenter();
         (async () => {
-          const result = await downloadImage(trimmed);
+          const result = await downloadImage(trimmed, platform.fetchCorsless);
           if (result) {
             await importImageAtPosition(result.data, result.filename, center);
           }
@@ -1410,14 +1398,13 @@ export function CanvasContainer({ view: initialView }: CanvasContainerProps) {
     return async (relativePath: string): Promise<string> => {
       const cached = cache.get(relativePath);
       if (cached) return cached;
-      const fullPath = `${state.projectPath}/${relativePath}`;
-      const arr = await invoke<number[]>("read_binary_file", { path: fullPath });
+      const data = await state.project.readAsset(relativePath);
       const ext = relativePath.split(".").pop()?.toLowerCase() ?? "";
       const mimeMap: Record<string, string> = {
         png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg",
         gif: "image/gif", webp: "image/webp", svg: "image/svg+xml", bmp: "image/bmp",
       };
-      const blob = new Blob([new Uint8Array(arr)], { type: mimeMap[ext] ?? "image/png" });
+      const blob = new Blob([data], { type: mimeMap[ext] ?? "image/png" });
       const url = URL.createObjectURL(blob);
       cache.set(relativePath, url);
       return url;
@@ -1444,7 +1431,7 @@ export function CanvasContainer({ view: initialView }: CanvasContainerProps) {
   }
 
   return (
-    <OpenUrlContext.Provider value={tauriOpenUrl}>
+    <OpenUrlContext.Provider value={platform.openUrl}>
     <AssetUrlContext.Provider value={assetUrlFn}>
     <div ref={containerRef} style={{
       position: "relative",
@@ -1617,24 +1604,16 @@ export function CanvasContainer({ view: initialView }: CanvasContainerProps) {
         }}
         onCreateImage={async () => {
           if (!state) return;
-          const selected = await tauriOpen({
-            title: "Choose an image",
-            filters: [{ name: "Images", extensions: ["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp"] }],
-            multiple: false,
-          });
-          if (!selected) return;
-          const filePath = typeof selected === "string" ? selected : selected;
-          const rawArr = await invoke<number[]>("read_binary_file", { path: filePath });
-          const rawData = new Uint8Array(rawArr);
-          const filename = filePath.split("/").pop() ?? "image.png";
-          const assetPath = await state.project.importAsset(rawData, filename);
+          const picked = await platform.pickFile({ accept: "image/*" });
+          if (!picked) return;
+          const assetPath = await state.project.importAsset(picked.data, picked.name);
 
-          const ext = filename.split(".").pop()?.toLowerCase() ?? "";
+          const ext = picked.name.split(".").pop()?.toLowerCase() ?? "";
           const mimeMap: Record<string, string> = {
             png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg",
             gif: "image/gif", webp: "image/webp", svg: "image/svg+xml", bmp: "image/bmp",
           };
-          const tempBlob = new Blob([rawData], { type: mimeMap[ext] ?? "image/png" });
+          const tempBlob = new Blob([picked.data], { type: mimeMap[ext] ?? "image/png" });
           const tempUrl = URL.createObjectURL(tempBlob);
           const dims = await new Promise<{ width: number; height: number }>((resolve) => {
             const img = new Image();
@@ -2022,29 +2001,23 @@ export function CanvasContainer({ view: initialView }: CanvasContainerProps) {
             setInspecting({ record: converted, schema: targetSchema });
             executor.clear();
           }}
-          onFetchLinkMeta={inspecting.record.$type === LINK_SCHEMA_ID ? fetchLinkMeta : undefined}
+          onFetchLinkMeta={inspecting.record.$type === LINK_SCHEMA_ID ? (url: string) => fetchLinkMeta(url, platform.fetchCorsless) : undefined}
           onReplaceImage={inspecting.record.$type === IMAGE_SCHEMA_ID ? async () => {
             if (!state || !inspecting) return;
-            const selected = await tauriOpen({
-              title: "Choose an image",
-              filters: [{ name: "Images", extensions: ["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp"] }],
-              multiple: false,
-            });
-            if (!selected) return;
-            const filePath = typeof selected === "string" ? selected : selected;
+            const picked = await platform.pickFile({ accept: "image/*" });
+            if (!picked) return;
             const oldAsset = inspecting.record.asset as string | null;
             if (oldAsset) {
               await state.project.deleteAsset(oldAsset);
               blobCacheRef.current.delete(oldAsset);
             }
-            const rawData = await invoke<number[]>("read_binary_file", { path: filePath }).then((arr) => new Uint8Array(arr));
-            const newAsset = await state.project.importAsset(rawData, filePath.split("/").pop() ?? "image.png");
-            const ext = filePath.split(".").pop()?.toLowerCase() ?? "";
+            const newAsset = await state.project.importAsset(picked.data, picked.name);
+            const ext = picked.name.split(".").pop()?.toLowerCase() ?? "";
             const mimeMap: Record<string, string> = {
               png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg",
               gif: "image/gif", webp: "image/webp", svg: "image/svg+xml", bmp: "image/bmp",
             };
-            const tempBlob = new Blob([rawData], { type: mimeMap[ext] ?? "image/png" });
+            const tempBlob = new Blob([picked.data], { type: mimeMap[ext] ?? "image/png" });
             const tempUrl = URL.createObjectURL(tempBlob);
             const dims = await new Promise<{ width: number; height: number }>((resolve) => {
               const img = new Image();
@@ -2061,7 +2034,7 @@ export function CanvasContainer({ view: initialView }: CanvasContainerProps) {
           } : undefined}
           onImportImageUrl={inspecting.record.$type === IMAGE_SCHEMA_ID ? async (imageUrl: string) => {
             if (!state || !inspecting) return;
-            const result = await downloadImage(imageUrl);
+            const result = await downloadImage(imageUrl, platform.fetchCorsless);
             if (!result) return;
             const oldAsset = inspecting.record.asset as string | null;
             if (oldAsset) {

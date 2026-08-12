@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PAGE_SCHEMA_ID } from "@tenon/core";
-import { MarkdownToolbar, PageIcon, DeleteIcon } from "@tenon/ui";
-import { useProject } from "../context/ProjectContext";
+import { MarkdownToolbar } from "./MarkdownToolbar";
+import { PageIcon, DeleteIcon } from "./Icons";
+import { useProject } from "./ProjectContext";
 import { ConfirmDialog } from "./ConfirmDialog";
 
 interface DocumentViewProps {

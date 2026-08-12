@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import type { SchemaDefinition, TenonRecord } from "@tenon/core";
 import { SKETCH_SCHEMA_ID, SPACE_SCHEMA_ID, TEXT_SCHEMA_ID, IMAGE_SCHEMA_ID, LINK_SCHEMA_ID, GROUP_SCHEMA_ID, PAGE_SCHEMA_ID } from "@tenon/core";
-import { SearchIcon, CloseIcon } from "@tenon/ui";
+import { SearchIcon, CloseIcon } from "./Icons";
 
 interface FilterBarProps {
   records: { record: TenonRecord; schema: SchemaDefinition }[];

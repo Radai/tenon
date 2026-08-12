@@ -1,15 +1,21 @@
 import { useEffect, useCallback } from "react";
-import { ProjectProvider, useProject, isSelfWrite } from "./context/ProjectContext";
+import { ProjectProvider, isSelfWrite } from "./context/ProjectContext";
 import { ProjectPicker } from "./components/ProjectPicker";
-import { Sidebar } from "./components/Sidebar";
-import { TableView } from "./components/TableView";
-import { CanvasContainer } from "./components/CanvasContainer";
-import { KanbanContainer } from "./components/KanbanContainer";
-import { AllRecordsView } from "./components/AllRecordsView";
-import { DocumentView } from "./components/DocumentView";
-import { TabBar } from "./components/TabBar";
+import {
+  Sidebar,
+  TableView,
+  CanvasContainer,
+  KanbanContainer,
+  AllRecordsView,
+  DocumentView,
+  TabBar,
+  ToastProvider,
+  useToast,
+  useProject,
+  PlatformProvider,
+} from "@tenon/ui";
+import { tauriPlatform } from "./platform";
 import { useFileWatcher } from "./hooks/useFileWatcher";
-import { ToastProvider, useToast } from "@tenon/ui";
 
 function AppContent() {
   const { state, activeView, activeTab, openProject, reloadProject, executor, error } = useProject();
@@ -22,7 +28,7 @@ function AppContent() {
   useEffect(() => {
     const last = localStorage.getItem("tenon:lastProject");
     if (last && !state) {
-      openProject(last);
+      openProject!(last);
     }
   }, []);
 
@@ -98,9 +104,11 @@ function AppContent() {
 export function App() {
   return (
     <ToastProvider>
-      <ProjectProvider>
-        <AppContent />
-      </ProjectProvider>
+      <PlatformProvider value={tauriPlatform}>
+        <ProjectProvider>
+          <AppContent />
+        </ProjectProvider>
+      </PlatformProvider>
     </ToastProvider>
   );
 }

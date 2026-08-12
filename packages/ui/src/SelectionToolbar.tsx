@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { SchemaDefinition } from "@tenon/core";
-import { DeleteIcon, ConvertIcon, PlusIcon, MoveUpIcon, MoveDownIcon } from "@tenon/ui";
+import { DeleteIcon, ConvertIcon, PlusIcon, MoveUpIcon, MoveDownIcon } from "./Icons";
 
 const SKETCH_COLORS = [
   "#ef4444", "#f97316", "#eab308", "#22c55e",

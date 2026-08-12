@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { EditIcon, DeleteIcon, SearchIcon } from "@tenon/ui";
+import { EditIcon, DeleteIcon, SearchIcon } from "./Icons";
 
 interface EdgeContextMenuProps {
   position: { x: number; y: number };

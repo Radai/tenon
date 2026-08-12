@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { open } from "@tauri-apps/plugin-dialog";
-import { TenonWordmark, FolderOpenIcon, NewDocumentIcon } from "@tenon/ui";
-import { useProject } from "../context/ProjectContext";
+import { TenonWordmark, FolderOpenIcon, NewDocumentIcon, useProject } from "@tenon/ui";
 
 export function ProjectPicker() {
   const { openProject, createProject, loading, error } = useProject();
@@ -11,14 +10,14 @@ export function ProjectPicker() {
   async function handleOpen() {
     const selected = await open({ directory: true, title: "Open Tenon Project" });
     if (selected) {
-      await openProject(selected);
+      await openProject!(selected);
     }
   }
 
   async function handleCreate() {
     const selected = await open({ directory: true, title: "Choose Project Location" });
     if (selected && name.trim()) {
-      await createProject(selected, name.trim());
+      await createProject!(selected, name.trim());
     }
   }
 

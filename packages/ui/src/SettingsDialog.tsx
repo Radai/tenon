@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import type { TenonSettings } from "@tenon/core";
 import { DEFAULT_SETTINGS } from "@tenon/core";
-import { CloseIcon } from "@tenon/ui";
+import { CloseIcon } from "./Icons";
 
 interface SettingsDialogProps {
   settings: TenonSettings;

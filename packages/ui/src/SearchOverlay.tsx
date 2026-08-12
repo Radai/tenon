@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { SchemaDefinition, TenonRecord } from "@tenon/core";
-import { SearchIcon } from "@tenon/ui";
+import { SearchIcon } from "./Icons";
 
 interface SearchResult {
   record: TenonRecord;

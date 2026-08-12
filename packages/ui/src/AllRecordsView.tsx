@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import type { TenonRecord, FieldType } from "@tenon/core";
-import { CellRenderer } from "@tenon/ui";
-import { useProject } from "../context/ProjectContext";
+import { CellRenderer } from "./CellRenderer";
+import { useProject } from "./ProjectContext";
 
 interface EnrichedRecord extends TenonRecord {
   $schemaLabel: string;

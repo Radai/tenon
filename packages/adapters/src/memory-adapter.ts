@@ -46,34 +46,39 @@ export class MemoryStorageAdapter implements StorageAdapter {
   }
 
   async fileExists(path: string): Promise<boolean> {
-    return this.files.has(this.normalize(path));
+    const normalized = this.normalize(path);
+    return this.files.has(normalized) || this.binaryFiles.has(normalized);
   }
 
   async listFiles(dirPath: string): Promise<string[]> {
     const dir = this.normalize(dirPath);
     const prefix = dir === "" ? "" : dir + "/";
-    const results: string[] = [];
-    for (const key of this.files.keys()) {
-      if (prefix === "" || key.startsWith(prefix)) {
-        const rest = key.slice(prefix.length);
-        if (!rest.includes("/")) {
-          results.push(rest);
+    const results = new Set<string>();
+    for (const keys of [this.files.keys(), this.binaryFiles.keys()]) {
+      for (const key of keys) {
+        if (prefix === "" || key.startsWith(prefix)) {
+          const rest = key.slice(prefix.length);
+          if (rest && !rest.includes("/")) {
+            results.add(rest);
+          }
         }
       }
     }
-    return results.sort();
+    return [...results].sort();
   }
 
   async listDirs(dirPath: string): Promise<string[]> {
     const dir = this.normalize(dirPath);
     const prefix = dir === "" ? "" : dir + "/";
     const dirs = new Set<string>();
-    for (const key of this.files.keys()) {
-      if (prefix === "" || key.startsWith(prefix)) {
-        const rest = key.slice(prefix.length);
-        const slashIndex = rest.indexOf("/");
-        if (slashIndex !== -1) {
-          dirs.add(rest.slice(0, slashIndex));
+    for (const keys of [this.files.keys(), this.binaryFiles.keys()]) {
+      for (const key of keys) {
+        if (prefix === "" || key.startsWith(prefix)) {
+          const rest = key.slice(prefix.length);
+          const slashIndex = rest.indexOf("/");
+          if (slashIndex !== -1) {
+            dirs.add(rest.slice(0, slashIndex));
+          }
         }
       }
     }

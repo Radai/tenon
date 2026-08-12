@@ -57,3 +57,41 @@ export { ToastProvider, useToast } from "./Toast";
 export type { ToastType } from "./Toast";
 export { renderMarkdown, parseInline } from "./renderMarkdown";
 export { MarkdownToolbar } from "./MarkdownToolbar";
+
+// Platform abstraction
+export { PlatformProvider, usePlatform } from "./PlatformContext";
+export type { PlatformCapabilities, PickedFile } from "./PlatformContext";
+
+// Shared project context
+export { ProjectContext, useProject } from "./ProjectContext";
+export type { ProjectContextValue, ProjectState, TabItem } from "./ProjectContext";
+
+// App-shell components (moved from apps/desktop)
+export { CanvasContainer } from "./CanvasContainer";
+export { TableView } from "./TableView";
+export { AllRecordsView } from "./AllRecordsView";
+export { DocumentView } from "./DocumentView";
+export { KanbanContainer } from "./KanbanContainer";
+export { Sidebar } from "./Sidebar";
+export { TabBar } from "./TabBar";
+export { ConfirmDialog } from "./ConfirmDialog";
+export { DeleteSchemaDialog } from "./DeleteSchemaDialog";
+export { EdgeContextMenu } from "./EdgeContextMenu";
+export { EdgeInspector } from "./EdgeInspector";
+export { EdgeLabelEditor } from "./EdgeLabelEditor";
+export { FilterBar } from "./FilterBar";
+export { NodeContextMenu } from "./NodeContextMenu";
+export { RecordDialog } from "./RecordDialog";
+export { SearchOverlay } from "./SearchOverlay";
+export { SelectionToolbar } from "./SelectionToolbar";
+export { SettingsDialog } from "./SettingsDialog";
+export { SketchToolbar, SKETCH_PRESETS } from "./SketchToolbar";
+export type { SketchShape } from "./SketchToolbar";
+
+// Hooks
+export { useCanvasKeyboard } from "./useCanvasKeyboard";
+
+// Utilities
+export { fetchLinkMeta } from "./fetchLinkMeta";
+export type { LinkMeta, FetchFn } from "./fetchLinkMeta";
+export { looksLikeImageUrl, downloadImage } from "./downloadImage";

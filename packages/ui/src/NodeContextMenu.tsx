@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { SchemaDefinition } from "@tenon/core";
-import { EditIcon, ConvertIcon, DeleteIcon, SpaceIcon, UngroupIcon, MoveUpIcon, MoveDownIcon } from "@tenon/ui";
+import { EditIcon, ConvertIcon, DeleteIcon, SpaceIcon, UngroupIcon, MoveUpIcon, MoveDownIcon } from "./Icons";
 
 export interface SpaceTarget {
   id: string;

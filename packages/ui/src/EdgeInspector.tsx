@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CloseIcon, DeleteIcon } from "@tenon/ui";
+import { CloseIcon, DeleteIcon } from "./Icons";
 import type { EdgeRouting, EdgeLineStyle, EdgeMarker, Edge } from "@tenon/core";
 
 const EDGE_COLORS = [

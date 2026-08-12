@@ -1,12 +1,12 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import type { SchemaDefinition, TenonRecord } from "@tenon/core";
 import { SKETCH_SCHEMA_ID, recordsToJson, recordsToCsv } from "@tenon/core";
-import { RecordTable, SchemaEditor } from "@tenon/ui";
-import { save } from "@tauri-apps/plugin-dialog";
-import { invoke } from "@tauri-apps/api/core";
+import { RecordTable } from "./RecordTable";
+import { SchemaEditor } from "./SchemaEditor";
 import { RecordDialog } from "./RecordDialog";
 import { DeleteSchemaDialog } from "./DeleteSchemaDialog";
-import { useProject } from "../context/ProjectContext";
+import { useProject } from "./ProjectContext";
+import { usePlatform } from "./PlatformContext";
 
 interface TableViewProps {
   schema: SchemaDefinition;
@@ -14,6 +14,7 @@ interface TableViewProps {
 
 export function TableView({ schema }: TableViewProps) {
   const { state, reloadProject, setActiveSchema } = useProject();
+  const platform = usePlatform();
   const [records, setRecords] = useState<TenonRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [editingRecord, setEditingRecord] = useState<TenonRecord | null>(null);
@@ -101,16 +102,11 @@ export function TableView({ schema }: TableViewProps) {
 
   async function handleExport(format: "json" | "csv") {
     setShowExportMenu(false);
-    const ext = format === "json" ? "json" : "csv";
-    const path = await save({
-      defaultPath: `${schema.id}.${ext}`,
-      filters: [{ name: format.toUpperCase(), extensions: [ext] }],
-    });
-    if (!path) return;
     const data = format === "json"
       ? recordsToJson(filteredRecords, schema)
       : recordsToCsv(filteredRecords, schema);
-    await invoke("atomic_write", { path, contents: data });
+    const ext = format === "json" ? "json" : "csv";
+    await platform.saveFile(data, `${schema.id}.${ext}`);
   }
 
   if (showSchemaEditor) {

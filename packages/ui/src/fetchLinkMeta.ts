@@ -1,17 +1,16 @@
-import { fetch } from "@tauri-apps/plugin-http";
-
 export interface LinkMeta {
   title: string | null;
   favicon: string | null;
 }
 
-export async function fetchLinkMeta(url: string): Promise<LinkMeta> {
+export type FetchFn = (url: string, init?: RequestInit) => Promise<Response>;
+
+export async function fetchLinkMeta(url: string, fetchFn: FetchFn): Promise<LinkMeta> {
   const result: LinkMeta = { title: null, favicon: null };
   try {
-    const response = await fetch(url, {
+    const response = await fetchFn(url, {
       method: "GET",
       headers: { "User-Agent": "Tenon/1.0" },
-      connectTimeout: 5000,
     });
     if (!response.ok) return result;
 

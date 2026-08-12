@@ -9,7 +9,9 @@
     ".": "./src/index.ts",
     "./memory": "./src/memory-adapter.ts",
     "./node-fs": "./src/node-fs-adapter.ts",
-    "./tauri": "./src/tauri-adapter.ts"
+    "./tauri": "./src/tauri-adapter.ts",
+    "./indexeddb": "./src/indexeddb-adapter.ts",
+    "./zip": "./src/zip-utils.ts"
   },
   "scripts": {
     "build": "tsc --noEmit",
@@ -18,9 +20,11 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@tenon/core": "workspace:*"
+    "@tenon/core": "workspace:*",
+    "jszip": "^3.10.1"
   },
   "devDependencies": {
-    "@types/node": "^22.20.0"
+    "@types/node": "^22.20.0",
+    "fake-indexeddb": "^6.2.5"
   }
 }

@@ -209,6 +209,11 @@ export class Project {
     return relativePath;
   }
 
+  async readAsset(relativePath: string): Promise<Uint8Array> {
+    const fullPath = this.adapter.joinPath(this.root, relativePath);
+    return this.adapter.readBinaryFile(fullPath);
+  }
+
   async deleteAsset(relativePath: string): Promise<void> {
     const fullPath = this.adapter.joinPath(this.root, relativePath);
     try {

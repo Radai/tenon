@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source "../../../packages/ui/src";
 
 /* Dark theme for ReactFlow controls */
 .react-flow__controls button {

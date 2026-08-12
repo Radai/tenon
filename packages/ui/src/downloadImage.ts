@@ -1,4 +1,4 @@
-import { fetch } from "@tauri-apps/plugin-http";
+import type { FetchFn } from "./fetchLinkMeta";
 
 const IMAGE_EXTENSIONS = new Set(["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "ico"]);
 const IMAGE_CONTENT_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp", "image/svg+xml", "image/bmp", "image/x-icon"];
@@ -13,12 +13,11 @@ export function looksLikeImageUrl(url: string): boolean {
   }
 }
 
-export async function downloadImage(url: string): Promise<{ data: Uint8Array; filename: string } | null> {
+export async function downloadImage(url: string, fetchFn: FetchFn): Promise<{ data: Uint8Array; filename: string } | null> {
   try {
-    const response = await fetch(url, {
+    const response = await fetchFn(url, {
       method: "GET",
       headers: { "User-Agent": "Tenon/1.0" },
-      connectTimeout: 10000,
     });
     if (!response.ok) return null;
 

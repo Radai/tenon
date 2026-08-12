@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { SnapToGridIcon, SpaceIcon, PageIcon, TextIcon, ImageIcon, LinkIcon, SearchIcon } from "@tenon/ui";
+import { SnapToGridIcon, SpaceIcon, PageIcon, TextIcon, ImageIcon, LinkIcon, SearchIcon } from "./Icons";
 
 export const SKETCH_PRESETS = [
   { color: "#ef4444", label: "Red" },

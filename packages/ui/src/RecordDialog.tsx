@@ -1,5 +1,5 @@
 import type { SchemaDefinition, TenonRecord } from "@tenon/core";
-import { RecordForm } from "@tenon/ui";
+import { RecordForm } from "./RecordForm";
 
 interface RecordDialogProps {
   schema: SchemaDefinition;

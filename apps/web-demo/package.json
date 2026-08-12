@@ -4,7 +4,26 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "echo 'web-demo: not yet implemented'",
-    "typecheck": "echo 'web-demo: not yet implemented'"
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tenon/adapters": "workspace:*",
+    "@tenon/core": "workspace:*",
+    "@tenon/ui": "workspace:*",
+    "@xyflow/react": "^12.11.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.2",
+    "@types/react": "18.3.23",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.5.2",
+    "tailwindcss": "^4.3.2",
+    "typescript": "5.8.3",
+    "vite": "6.3.5"
   }
 }

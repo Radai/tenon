@@ -28,4 +28,6 @@ New deps require an entry here with justification before being added.
 | @tailwindcss/vite | 4.x | desktop | Vite plugin for Tailwind. |
 | @tauri-apps/plugin-http | 2.x | desktop | HTTP fetch from Rust backend (no CORS). Link node metadata fetching. |
 | tauri-plugin-http (Rust) | 2.x | desktop | Rust side of HTTP plugin. |
+| jszip | 3.x | adapters | Zip archive creation/extraction for project export/import. ~45KB, MIT, no transitive deps. |
+| fake-indexeddb | 6.x | adapters (dev) | In-memory IndexedDB polyfill for unit tests. Dev-only. |
 | pnpm | 11.x | tooling | Workspace-native package manager. Not a runtime dep. |

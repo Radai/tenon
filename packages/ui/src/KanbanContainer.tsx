@@ -5,13 +5,10 @@ import type {
   ViewFile,
   FieldDefinition,
 } from "@tenon/core";
-import {
-  KanbanView,
-  RecordInspector,
-  type KanbanColumn,
-  type KanbanRecord,
-} from "@tenon/ui";
-import { useProject } from "../context/ProjectContext";
+import { KanbanView } from "./KanbanView";
+import { RecordInspector } from "./RecordInspector";
+import type { KanbanColumn, KanbanRecord } from "./KanbanView";
+import { useProject } from "./ProjectContext";
 
 interface KanbanContainerProps {
   view: ViewFile;

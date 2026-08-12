@@ -1,57 +1,16 @@
 import {
-  createContext,
-  useContext,
   useState,
   useCallback,
   useRef,
   useMemo,
   type ReactNode,
 } from "react";
-import { Project, CommandExecutor, PAGE_SCHEMA_ID, type SchemaDefinition, type ViewFile, type TenonRecord, type TenonSettings, DEFAULT_SETTINGS } from "@tenon/core";
+import { Project, CommandExecutor, PAGE_SCHEMA_ID, DEFAULT_SETTINGS } from "@tenon/core";
+import type { ViewFile, TenonRecord, TenonSettings } from "@tenon/core";
 import { TauriStorageAdapter } from "@tenon/adapters/tauri";
 import { invoke } from "@tauri-apps/api/core";
-
-export type TabItem =
-  | { kind: "view"; id: string; view: ViewFile }
-  | { kind: "page"; id: string; recordId: string; title: string };
-
-interface ProjectState {
-  project: Project;
-  schemas: SchemaDefinition[];
-  views: ViewFile[];
-  projectPath: string;
-}
-
-interface ProjectContextValue {
-  state: ProjectState | null;
-  settings: TenonSettings;
-  executor: CommandExecutor;
-  activeSchemaId: string | null;
-  activeView: ViewFile | null;
-  activeTab: TabItem | null;
-  openTabs: TabItem[];
-  pages: TenonRecord[];
-  loading: boolean;
-  error: string | null;
-  canUndo: boolean;
-  canRedo: boolean;
-  undoRedoTrigger: number;
-  openProject: (path: string) => Promise<void>;
-  createProject: (path: string, name: string) => Promise<void>;
-  closeProject: () => void;
-  setActiveSchema: (id: string | null) => void;
-  setActiveView: (view: ViewFile | null) => void;
-  openTab: (view: ViewFile) => void;
-  openPageTab: (recordId: string, title: string) => void;
-  updatePageTabTitle: (recordId: string, title: string) => void;
-  closeTab: (id: string) => void;
-  reloadProject: () => Promise<void>;
-  updateSettings: (settings: TenonSettings) => Promise<void>;
-  undo: () => Promise<void>;
-  redo: () => Promise<void>;
-}
-
-const ProjectContext = createContext<ProjectContextValue | null>(null);
+import { ProjectContext } from "@tenon/ui";
+import type { TabItem, ProjectState } from "@tenon/ui";
 
 const adapter = new TauriStorageAdapter(invoke);
 
@@ -298,10 +257,4 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
       {children}
     </ProjectContext.Provider>
   );
-}
-
-export function useProject(): ProjectContextValue {
-  const ctx = useContext(ProjectContext);
-  if (!ctx) throw new Error("useProject must be used within ProjectProvider");
-  return ctx;
 }
