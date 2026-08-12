@@ -262,6 +262,7 @@ export function CanvasContainer({ view: initialView }: CanvasContainerProps) {
 
       const updated = { ...viewRef.current, positions };
       viewRef.current = updated;
+      setView(updated);
 
       if (Object.keys(newPos).length > 0) {
         const movedIds = Object.keys(newPos);
@@ -625,7 +626,9 @@ export function CanvasContainer({ view: initialView }: CanvasContainerProps) {
       if (!existing) return;
       const oldPos = { [recordId]: { ...existing } };
       const newPos = { [recordId]: { ...existing, x, y, width, height } };
-      viewRef.current = { ...viewRef.current, positions: { ...viewRef.current.positions, ...newPos } };
+      const updatedView = { ...viewRef.current, positions: { ...viewRef.current.positions, ...newPos } };
+      viewRef.current = updatedView;
+      setView(updatedView);
 
       const found = records.find((r) => r.record.$id === recordId);
       const meta = found
