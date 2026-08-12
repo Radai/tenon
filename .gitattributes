@@ -1,0 +1,2 @@
+# Force LF line endings everywhere — canonical serialization is LF-only
+* text=auto eol=lf
